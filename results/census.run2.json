@@ -1,0 +1,48 @@
+{
+  "badgecheck_pin": "43c3c8a34e582cdb7ff7d03e1e24f4c7d06a290e",
+  "badgecheck_version": "1.0.0",
+  "badges": {
+    "dead_filename_total": 12,
+    "dead_offsite": 11,
+    "dead_self": 1,
+    "failure_live_self": 56,
+    "failure_offsite": 67,
+    "failure_static_raw_colorword": 8,
+    "failure_total": 131,
+    "green": 457,
+    "name_form_unresolved_TOOL_LIMIT": 168,
+    "no_completed_runs": 33,
+    "placeholder": 0,
+    "static_build_lie_red": 0,
+    "static_build_no_ci": 1,
+    "static_build_passing_badges": 2,
+    "static_passing_badges_flagged": 79,
+    "status_badges_total": 801
+  },
+  "corpus_readmes_measured": 500,
+  "corpus_readmes_sha256": "25fb7c580c8a9e45311c4379e17e3feace0516665c24277a5d07a24342d57544",
+  "corpus_repos_listed": 500,
+  "measured_at_utc": "2026-07-16T08:54:56Z",
+  "mode": "online",
+  "repos": {
+    "with_any_genuine_lie": 2,
+    "with_dead_offsite_workflow_badge": 1,
+    "with_dead_self_workflow_badge": 1,
+    "with_live_self_badge_currently_red": 22,
+    "with_name_form_unresolved_TOOL_LIMIT": 44,
+    "with_no_completed_runs": 4,
+    "with_offsite_failing_badge": 3,
+    "with_placeholder_badge": 0,
+    "with_static_build_lie_over_red": 0,
+    "with_static_build_passing_no_ci": 1,
+    "with_static_colorword_flagged_raw": 8,
+    "with_status_badge": 222,
+    "with_wrong_repo_or_catalog_badge": 11
+  },
+  "repos_pct_of_badge_bearing": {
+    "with_any_genuine_lie": 0.9,
+    "with_live_self_badge_currently_red": 9.9,
+    "with_name_form_unresolved_TOOL_LIMIT": 19.8,
+    "with_wrong_repo_or_catalog_badge": 5.0
+  }
+}

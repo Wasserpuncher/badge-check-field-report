@@ -1,0 +1,11 @@
+# Third-party READMEs: input to the measurement, not part of it. Never committed.
+corpus/readmes/
+
+# Per-repo verification data names individual repos -- LOCAL ONLY. The census
+# names no repo; only aggregated, anonymized results are committed.
+results/per_repo.csv
+results/run*.stdout.txt
+
+# Local tooling
+__pycache__/
+*.pyc
