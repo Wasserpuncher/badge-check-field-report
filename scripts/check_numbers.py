@@ -15,6 +15,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 CENSUS = os.path.join(ROOT, "results", "census.json")
+README = os.path.join(ROOT, "README.md")
 
 # (dotted path into census.json, expected value stated in README.md)
 EXPECTED = [
@@ -40,17 +41,51 @@ def dig(d, path):
     return d
 
 
+# Table labels identify the counts in the report. The two-run table compares
+# the first run with the committed census, not with a later live observation.
+TABLE_COUNTS = {
+    "placeholder build badge (`your-username`)": "repos.with_placeholder_badge",
+    "static `build: passing` over a red run": "repos.with_static_build_lie_over_red",
+    "static `build: passing` with no CI run behind it": "repos.with_static_build_passing_no_ci",
+    "badge for a workflow file removed from its own repo": "repos.with_dead_self_workflow_badge",
+    "any genuine lie": "repos.with_any_genuine_lie",
+    "status badges": "badges.status_badges_total",
+    "name-form unresolved (tool limit)": "badges.name_form_unresolved_TOOL_LIMIT",
+    "genuine lies": "repos.with_any_genuine_lie",
+    "placeholder": "badges.placeholder",
+}
+
+
+def check_tables(census):
+    rows = {}
+    with open(README, encoding="utf-8") as fh:
+        for line in fh:
+            if not line.lstrip().startswith("|"):
+                continue
+            cells = [c.strip().replace("**", "") for c in line.strip().strip("|").split("|")]
+            if cells[0] in TABLE_COUNTS:
+                rows.setdefault(cells[0], []).append(cells[1] if len(cells) > 1 else "")
+    ok = True
+    for label, path in TABLE_COUNTS.items():
+        expected = str(dig(census, path))
+        values = rows.get(label, [])
+        if values != [expected]:
+            print(f"[BAD] README.md row {label!r} has {values}, expected {expected} for {path}")
+            ok = False
+    return ok
+
+
 def main() -> int:
     with open(CENSUS, encoding="utf-8") as fh:
         census = json.load(fh)
-    ok = True
+    ok = check_tables(census)
     for path, want in EXPECTED:
         got = dig(census, path)
         good = got == want
         ok = ok and good
         print(f"[{'OK ' if good else 'BAD'}] {path} = {got}"
-              + ("" if good else f"  (README says {want})"))
-    print("all README figures match census.json" if ok
+              + ("" if good else f"  (expected baseline {want})"))
+    print("checked README counts and baseline match census.json" if ok
           else "MISMATCH -- update README.md or re-run measure.py")
     return 0 if ok else 1
 
